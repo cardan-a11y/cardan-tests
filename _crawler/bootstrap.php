@@ -39,6 +39,13 @@ const CRAWLER_TEST_LOG_SHOW = 500;
         crawler_test_admin_page($path);
         exit;
     }
+    // nginx only sends missing files here: a missing test file must answer 404, not the index.
+    if (strncmp($path, '/tests/files/', 13) === 0) {
+        http_response_code(404);
+        header('Content-Type: text/html; charset=utf-8');
+        readfile(__DIR__ . '/../404.html');
+        exit;
+    }
 })();
 
 /* ------------------------------------------------------------------ test pages */

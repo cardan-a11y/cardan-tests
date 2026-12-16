@@ -18,3 +18,7 @@ Static test pages for the Cardan All-Access crawler on staging. There is no `cra
 - `/_crawler-admin/` (basic auth): choose the active `style.css` variant.
 
 The log and the active variant are stored in `.cardan-crawler-test-data/` next to the web root (fallback: `_crawler/data/`, ignored by git). The basic-auth password is in Zoho Vault; `_crawler/auth.php` holds only its bcrypt hash.
+
+## Crawler rule test pages
+
+Each section's heading states the expected outcome. `id-reference.php`, `lang-code-valid.php` and `lang-code-page-invalid.php`, `lang-switch-script.php`, `script-fits-language.php`, `sensory.php` and `sensory-lang-invalid.php`, `video-tracks.php` and `no-video.php`, `media-autoplay-short.php`. Their files are in `tests/files/`; a missing path under `/tests/files/` answers 404 (handled in `_crawler/bootstrap.php`), so `/tests/files/bestaat-niet.vtt` is missing on purpose.
