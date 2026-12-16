@@ -22,3 +22,5 @@ The log and the active variant are stored in `.cardan-crawler-test-data/` next t
 ## Crawler rule test pages
 
 Each section's heading states the expected outcome. `id-reference.php`, `lang-code-valid.php` and `lang-code-page-invalid.php`, `lang-switch-script.php`, `script-fits-language.php`, `sensory.php` and `sensory-lang-invalid.php`, `video-tracks.php` and `no-video.php`, `media-autoplay-short.php`. Their files are in `tests/files/`; a missing path under `/tests/files/` answers 404 (handled in `_crawler/bootstrap.php`), so `/tests/files/bestaat-niet.vtt` is missing on purpose.
+
+More crawler rule pages (16-12-2026), headings neutral, expected outcome in a `Verwacht:` paragraph per case: `iframe-no-name-inapplicable.php` (cae760), `live-region-hidden-body.php` and `live-region-visible.php`, `text-list-extra.php`, `script-fits-address.php`, `video-tracks-extra.php` (its `/crawler-test/closed/descriptions.vtt` answers 404 on purpose and is disallowed for the crawler), `links-in-frame.php`.
