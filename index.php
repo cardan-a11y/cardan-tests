@@ -86,6 +86,9 @@
         
 
         foreach ($testFiles as $file) {
+            // Framebestanden worden alleen in een iframe geladen, niet als losse test getoond
+            if (basename($file) === 'frame-content-button.php') continue;
+
             // Haal de inhoud van het bestand op
             $content = file_get_contents($file);
 
