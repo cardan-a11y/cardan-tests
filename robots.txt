@@ -3,6 +3,7 @@ Allow: /
 Disallow: /crawler-test/closed/
 Disallow: /_crawler-log/
 Disallow: /_crawler-admin/
+Disallow: /webhook-receiver/
 
 User-agent: *
 Disallow: /
