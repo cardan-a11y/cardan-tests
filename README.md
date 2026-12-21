@@ -24,3 +24,22 @@ The log and the active variant are stored in `.cardan-crawler-test-data/` next t
 Each section's heading states the expected outcome. `id-reference.php`, `lang-code-valid.php` and `lang-code-page-invalid.php`, `lang-switch-script.php`, `script-fits-language.php`, `sensory.php` and `sensory-lang-invalid.php`, `video-tracks.php` and `no-video.php`, `media-autoplay-short.php`. Their files are in `tests/files/`; a missing path under `/tests/files/` answers 404 (handled in `_crawler/bootstrap.php`), so `/tests/files/bestaat-niet.vtt` is missing on purpose.
 
 More crawler rule pages (16-12-2026), headings neutral, expected outcome in a `Verwacht:` paragraph per case: `iframe-no-name-inapplicable.php` (cae760), `live-region-hidden-body.php` and `live-region-visible.php`, `text-list-extra.php`, `script-fits-address.php`, `video-tracks-extra.php` (its `/crawler-test/closed/descriptions.vtt` answers 404 on purpose and is disallowed for the crawler), `links-in-frame.php`.
+
+## Webhook receiver (`/webhook-receiver/`)
+
+Receives the outgoing webhooks of Cardan Auditor so their payloads can be inspected. Webhook URL: `https://test.cardan.com/webhook-receiver/` (with the trailing slash; without it nginx answers a redirect and the POST is lost).
+
+- `POST` stores the request and answers `200 {"ok":true}`. Stored: time (UTC), method, path, the headers Content-Type, User-Agent, X-Key-Id, X-Timestamp, X-Nonce and X-Signature, and the raw body. Bodies over 256 KB are cut off (answer `{"ok":true,"truncated":true}`); only the last 100 requests are kept.
+- `GET /webhook-receiver/?key=…` shows the stored requests, newest first, with pretty-printed JSON and a button to clear the log. Without the right key: 403. Without a key set on the server: 503. Other methods: 405. The signature is shown, not verified.
+- Data: `~/.cardan-webhook-receiver/requests.jsonl` next to the web root (on the server `/home/ploi/.cardan-webhook-receiver/`, if the site lives in `/home/ploi/test.cardan.com`), never in the web root and never in git.
+- Security: everything in the viewer is escaped; the page runs no script and sends `Content-Security-Policy: default-src 'none'`, `nosniff` and `Referrer-Policy: no-referrer`. The key is compared with `hash_equals`.
+
+**Setting the key** (at least 32 characters, never in git). Either, as user `ploi` over SSH (Ploi: server, SSH):
+
+```bash
+mkdir -p ~/.cardan-webhook-receiver && chmod 700 ~/.cardan-webhook-receiver && openssl rand -hex 32 > ~/.cardan-webhook-receiver/key && chmod 600 ~/.cardan-webhook-receiver/key && cat ~/.cardan-webhook-receiver/key
+```
+
+or set `env[WEBHOOK_RECEIVER_KEY] = …` in the PHP-FPM pool config of the site in Ploi (the env var wins over the file). Store the key in Zoho Vault. To change the key, overwrite the file.
+
+Self-check (local, needs PHP and curl): `tools/webhook-receiver-check.sh`.
